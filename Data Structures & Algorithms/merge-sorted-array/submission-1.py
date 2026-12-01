@@ -1,0 +1,34 @@
+class Solution:
+    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:
+        """
+        Do not return anything, modify nums1 in-place instead.
+        """
+        
+        
+        def sortIt(left, right):
+
+            i = 0
+            j = 0
+            result = []
+            while i < len(left) and j < len(right):
+                if left[i] <= right[j]:
+                    result.append(left[i])
+                    i += 1
+                elif right[j] < left[i]:
+                    result.append(right[j])
+                    j += 1
+            
+            if i == len(left):
+                result.extend(right[j:])
+            elif j == len(right):
+                result.extend(left[i:])
+            
+            return result
+        
+        result = sortIt(nums1[:m], nums2)            
+        nums1[:] = result
+        return nums1
+
+
+
+
